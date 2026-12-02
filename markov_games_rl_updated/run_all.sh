@@ -20,7 +20,7 @@ echo "=== 1/5  RPS: REINFORCE vs A2C (+ FP averaging) ==="
 $PY scripts/run_rps.py --episodes 600 --fp
 
 echo "=== 2/5  Car-Bus: REINFORCE vs A2C ==="
-$PY scripts/run_car_bus.py --episodes 600
+$PY scripts/run_car_bus.py --episodes 800
 
 echo "=== 3/5  Multi-seed diagnostics + crash-cost sweep (slowest step) ==="
 $PY scripts/run_final_multiseed.py --experiment all --crash_sweep

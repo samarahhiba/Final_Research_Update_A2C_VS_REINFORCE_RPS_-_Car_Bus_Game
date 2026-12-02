@@ -74,7 +74,7 @@ python scripts/run_rps.py --episodes 1200 --horizon 10 --fp
 
 ### Car–Bus
 ```bash
-python scripts/run_car_bus.py --episodes 600
+python scripts/run_car_bus.py --episodes 800
 ```
 
 Optional (also train minimax DQN):
