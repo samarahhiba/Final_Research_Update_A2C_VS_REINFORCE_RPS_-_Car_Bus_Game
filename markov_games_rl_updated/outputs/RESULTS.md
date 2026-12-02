@@ -9,21 +9,51 @@ Seed 0, 600 episodes, lr 0.001, gamma 0.95.
 | Algorithm | Episodes | Last-100 mean return (P1) | Last-100 return SD | Last-100 entropy (P1) |
 |---|---|---|---|---|
 | REINFORCE | 600 | +1.000 | 0.000 | 0.005 |
-| A2C | 600 | -0.180 | 0.833 | 0.031 |
+| A2C | 600 | +0.880 | 0.477 | 0.029 |
 
 ![a2c_vs_reinforce_return.png](rps/a2c_vs_reinforce_return.png)
 ![a2c_vs_reinforce_policy_loss.png](rps/a2c_vs_reinforce_policy_loss.png)
 ![a2c_vs_reinforce_value_loss.png](rps/a2c_vs_reinforce_value_loss.png)
+![fp_vs_reinforce_return.png](rps/fp_vs_reinforce_return.png)
 
 ## Car-Bus (crash cost 10)
 
-Seed 0, 600 episodes, lr 0.001, gamma 0.95.
+Seed 0, 800 episodes, lr 0.001, gamma 0.95.
 
 | Algorithm | Episodes | Last-100 mean return (P1) | Last-100 return SD | Last-100 entropy (P1) |
 |---|---|---|---|---|
-| REINFORCE | 600 | -3.740 | 4.270 | 0.216 |
-| A2C | 600 | -1.230 | 2.174 | 0.008 |
+| REINFORCE | 800 | -7.800 | 5.710 | 0.364 |
+| A2C | 800 | -1.350 | 1.500 | 0.020 |
 
 ![a2c_vs_reinforce_return.png](car_bus/a2c_vs_reinforce_return.png)
 ![a2c_vs_reinforce_policy_loss.png](car_bus/a2c_vs_reinforce_policy_loss.png)
 ![a2c_vs_reinforce_value_loss.png](car_bus/a2c_vs_reinforce_value_loss.png)
+
+## RPS multi-seed (final policy vs Nash)
+
+Mean ± sample SD across seeds.
+
+| Algorithm | nashconv | row_exploit | column_exploit | p1_l1_uniform | p2_l1_uniform | last100_return_sd |
+|---|---|---|---|---|---|---|
+| REINFORCE | 1.712 ± 0.399 | 0.718 ± 0.403 | 0.994 ± 0.007 | 0.987 ± 0.501 | 1.325 ± 0.008 | 0.284 ± 0.366 |
+| A2C | 1.407 ± 0.548 | 0.758 ± 0.377 | 0.649 ± 0.457 | 1.041 ± 0.478 | 0.887 ± 0.585 | 0.516 ± 0.330 |
+
+## Car-Bus multi-seed (post-training evaluation)
+
+Mean ± sample SD across seeds.
+
+| Algorithm | mean_return | collision_rate | mean_length | return_sd | train_last100_return_sd |
+|---|---|---|---|---|---|
+| REINFORCE | -6.921 ± 7.446 | 0.232 ± 0.317 | 21.799 ± 4.473 | 4.728 ± 2.501 | 6.491 ± 2.421 |
+| A2C | -1.686 ± 0.573 | 0.005 ± 0.004 | 24.939 ± 0.039 | 1.695 ± 0.373 | 1.894 ± 0.172 |
+
+## Crash-cost sweep (A2C, mean over seeds)
+
+| Crash cost | Collision rate | Mean return (P1) | Mean episode length |
+|---|---|---|---|
+| 1 | 0.993 | -0.998 | 2.28 |
+| 2 | 0.752 | -2.118 | 9.10 |
+| 5 | 0.498 | -2.475 | 15.63 |
+| 10 | 0.083 | -2.633 | 23.82 |
+| 20 | 0.290 | -3.000 | 21.77 |
+| 40 | 0.450 | -19.858 | 19.59 |

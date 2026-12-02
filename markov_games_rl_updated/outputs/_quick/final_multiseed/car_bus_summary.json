@@ -1,0 +1,46 @@
+{
+  "REINFORCE": {
+    "mean_return": {
+      "mean": -11.075,
+      "sample_sd": 3.1466251762801374
+    },
+    "collision_rate": {
+      "mean": 0.8,
+      "sample_sd": 0.07071067811865474
+    },
+    "mean_length": {
+      "mean": 11.825,
+      "sample_sd": 0.2474873734152914
+    },
+    "return_sd": {
+      "mean": 8.199337827001582,
+      "sample_sd": 0.727021665884257
+    },
+    "train_last100_return_sd": {
+      "mean": 8.818841566552067,
+      "sample_sd": 1.1653282477611524
+    }
+  },
+  "A2C": {
+    "mean_return": {
+      "mean": -11.625,
+      "sample_sd": 4.065863991822648
+    },
+    "collision_rate": {
+      "mean": 0.875,
+      "sample_sd": 0.03535533905932741
+    },
+    "mean_length": {
+      "mean": 11.925,
+      "sample_sd": 0.45961940777125615
+    },
+    "return_sd": {
+      "mean": 9.028070065394704,
+      "sample_sd": 1.2464715248782388
+    },
+    "train_last100_return_sd": {
+      "mean": 7.867931193957824,
+      "sample_sd": 0.8910003124886804
+    }
+  }
+}

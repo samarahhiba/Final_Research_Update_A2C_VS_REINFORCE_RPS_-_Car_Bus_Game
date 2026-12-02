@@ -7,8 +7,8 @@
   "target_update": 500,
   "epsilon_start": 1.0,
   "epsilon_end": 0.05,
-  "epsilon_decay_steps": 15000,
+  "epsilon_decay_steps": 25000,
   "max_steps_per_episode": 25,
-  "episodes": 600,
+  "episodes": 800,
   "device": "cpu"
 }
