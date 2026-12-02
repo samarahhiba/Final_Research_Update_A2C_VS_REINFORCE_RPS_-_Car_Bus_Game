@@ -1,6 +1,7 @@
 import sys
 from pathlib import Path
-sys.path.append(str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT))
 import torch
 from pathlib import Path
 
@@ -8,7 +9,7 @@ from pathlib import Path
 from mg.policy_grad import PolicyNet, ValueNet
 
 # -------- CONFIG --------
-OUTPUT_DIR = Path("outputs/rps")
+OUTPUT_DIR = ROOT / "outputs" / "rps"
 
 PI1_PATH = OUTPUT_DIR / "a2c_pi1.pt"
 PI2_PATH = OUTPUT_DIR / "a2c_pi2.pt"
@@ -26,9 +27,9 @@ def load_models():
     pi2 = PolicyNet(N_STATES, N_ACTIONS)
     value_net = ValueNet(N_STATES)
 
-    pi1.load_state_dict(torch.load(PI1_PATH))
-    pi2.load_state_dict(torch.load(PI2_PATH))
-    value_net.load_state_dict(torch.load(VALUE_PATH))
+    pi1.load_state_dict(torch.load(PI1_PATH, map_location="cpu"))
+    pi2.load_state_dict(torch.load(PI2_PATH, map_location="cpu"))
+    value_net.load_state_dict(torch.load(VALUE_PATH, map_location="cpu"))
 
     pi1.eval()
     pi2.eval()

@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+outputs/_quick/
+outputs/final_multiseed/_tmp/

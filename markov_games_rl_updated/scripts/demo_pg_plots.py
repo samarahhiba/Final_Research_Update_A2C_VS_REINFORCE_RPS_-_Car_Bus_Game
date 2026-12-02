@@ -1,7 +1,8 @@
 
 import sys
 from pathlib import Path
-sys.path.append(str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT))
 
 import torch
 from mg.envs import RPSGame, CarBusGame
@@ -14,11 +15,11 @@ def run_env(env_name: str):
         env = RPSGame()
         cfg = RunConfig(seed=0, episodes=400, max_steps_per_episode=1, gamma=0.95, lr=1e-3, device="cpu")
     else:
-        env = CarBusGame(grid_size=3, crash_cost=10.0, goal_reward=10.0, step_cost=0.1, max_steps=25)
+        env = CarBusGame(grid_size=3, crash_cost=10.0, max_steps=25)
         cfg = RunConfig(seed=0, episodes=600, max_steps_per_episode=25, gamma=0.95, lr=1e-3, device="cpu")
 
     set_seed(cfg.seed)
-    out = ensure_dir(Path("outputs")/f"{env_name}_pg_demo")
+    out = ensure_dir(ROOT/"outputs"/f"{env_name}_pg_demo")
     save_json(out/"config.json", cfg.to_dict())
 
     (pi1,pi2), log_rein = train_reinforce(env, cfg, out/"reinforce", baseline="none")

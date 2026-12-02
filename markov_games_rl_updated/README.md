@@ -37,14 +37,29 @@ Requires: Python 3.10+.
 Suggested install:
 
 ```bash
-pip install numpy torch scipy matplotlib
+pip install -r requirements.txt
 ```
 
 ---
 
-## Run
+## Run everything
 
-From the project root:
+```bash
+QUICK=1 bash run_all.sh   # ~1 min smoke test, writes to outputs/_quick/ (git-ignored)
+bash run_all.sh           # full runs + multi-seed + crash-cost sweep + weight dumps
+```
+
+`run_all.sh` finishes by running `scripts/make_report.py`, which writes **`outputs/RESULTS.md`**:
+summary tables plus every plot embedded, so the results show up directly on GitHub.
+`make_report.py` needs no PyTorch and can be re-run on its own at any time to refresh
+the plots/report from the CSV logs.
+
+Every plot shows the raw per-episode value (faint) and a 50-episode moving average (bold),
+with the x-axis in true episode numbers.
+
+## Run individual experiments
+
+Scripts work from any directory (paths are resolved relative to the project).
 
 ### RPS
 ```bash
@@ -59,7 +74,7 @@ python scripts/run_rps.py --episodes 1200 --horizon 10 --fp
 
 ### Car–Bus
 ```bash
-python scripts/run_car_bus.py --episodes 800
+python scripts/run_car_bus.py --episodes 600
 ```
 
 Optional (also train minimax DQN):
@@ -159,7 +174,13 @@ Each script writes 3 PNGs:
 - `mg/viz.py`  
   CSV logger + plot utility.
 - `scripts/run_rps.py`, `scripts/run_car_bus.py`  
-  Entry points.
+  Entry points (single seed, writes `outputs/rps/`, `outputs/car_bus/`).
+- `scripts/run_final_multiseed.py`  
+  Multi-seed diagnostics (NashConv for RPS, post-training eval for Car-Bus) and the crash-cost sweep → `outputs/final_multiseed/`.
+- `scripts/make_report.py`  
+  Rebuilds plots + `outputs/RESULTS.md` from the CSV logs.
+- `scripts/inspect_weights.py`, `scripts/inspect_rps_weights.py`  
+  Dump/print learned weights and the final RPS policies.
 
 ---
 

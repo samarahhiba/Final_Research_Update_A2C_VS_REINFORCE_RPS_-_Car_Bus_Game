@@ -1,13 +1,14 @@
 import sys
 from pathlib import Path
-sys.path.append(str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT))
 
 import torch
 from mg.policy_grad import PolicyNet, ValueNet
 
 
-BASE_DIR = Path("outputs")
-DUMP_DIR = Path("weight_dumps")
+BASE_DIR = ROOT / "outputs"
+DUMP_DIR = ROOT / "weight_dumps"
 
 
 # -------- UTILS --------
@@ -28,14 +29,14 @@ def save_weights(model, filepath):
 
 def load_policy(path, n_states, n_actions):
     model = PolicyNet(n_states, n_actions)
-    model.load_state_dict(torch.load(path))
+    model.load_state_dict(torch.load(path, map_location="cpu"))
     model.eval()
     return model
 
 
 def load_value(path, n_states):
     model = ValueNet(n_states)
-    model.load_state_dict(torch.load(path))
+    model.load_state_dict(torch.load(path, map_location="cpu"))
     model.eval()
     return model
 

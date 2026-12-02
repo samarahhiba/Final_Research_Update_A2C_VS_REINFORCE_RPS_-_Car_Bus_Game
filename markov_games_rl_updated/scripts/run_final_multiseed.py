@@ -205,7 +205,7 @@ def run_crash_sweep(out: Path, seeds=(0, 1, 2), costs=(1, 2, 5, 10, 20, 40),
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--experiment", choices=["rps", "car_bus", "all"], default="all")
-    p.add_argument("--outdir", default="outputs/final_multiseed")
+    p.add_argument("--outdir", default=str(ROOT / "outputs" / "final_multiseed"))
     p.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     p.add_argument("--rps_episodes", type=int, default=600)
     p.add_argument("--car_bus_episodes", type=int, default=800)

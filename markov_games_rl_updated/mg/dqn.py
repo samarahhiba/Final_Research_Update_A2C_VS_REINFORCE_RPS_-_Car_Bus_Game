@@ -61,7 +61,7 @@ def select_actions_from_Q(env, qnet: QNet, s: int, eps: float, device="cpu"):
     if random.random() < eps:
         return random.randrange(A), random.randrange(A)
     s_t = torch.tensor([s], dtype=torch.long, device=device)
-    q = qnet(s_t).view(A,A).cpu().numpy()
+    q = qnet(s_t).detach().view(A,A).cpu().numpy()
     # row player uses minimax mixed strategy; column player best-responds (for behavior we sample)
     v, pi_row = solve_minimax_cached(q)
     a1 = int(np.random.choice(A, p=pi_row))

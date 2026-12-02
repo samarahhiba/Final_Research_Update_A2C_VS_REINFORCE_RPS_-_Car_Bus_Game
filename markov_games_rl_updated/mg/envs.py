@@ -49,8 +49,7 @@ def rps_payoff(a1: int, a2: int) -> float:
 
 @dataclass
 class RPSGame:
-    """Stateless 2-player zero-sum Rock-Paper-Scissors."""
-     """
+    """
     Stateless 2-player zero-sum Rock-Paper-Scissors.
 
     "Stateless" means:
@@ -393,6 +392,16 @@ class CarBusGame:
         cx, cy = self.car
         bx, by = self.bus
         return ((cx*g + cy)*g + bx)*g + by
+
+    def _set_state_from_id(self, s: int):
+        """Inverse of _state_id. Lets planning.py simulate from any state."""
+        g = self.grid_size
+        cx, rem = divmod(int(s), g ** 3)
+        cy, rem = divmod(rem, g ** 2)
+        bx, by = divmod(rem, g)
+        self.car = [cx, cy]
+        self.bus = [bx, by]
+        self.t = 0
 
     def _clip(self, x: int, y: int):
         """
